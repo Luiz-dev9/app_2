@@ -1,0 +1,75 @@
+{
+  "name": "Relatorio",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "description": "Título do relatório"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "mensal",
+        "trimestral",
+        "semestral",
+        "anual",
+        "projeto",
+        "cliente"
+      ],
+      "description": "Tipo do relatório"
+    },
+    "periodo_inicio": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de início do período"
+    },
+    "periodo_fim": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de fim do período"
+    },
+    "cliente_id": {
+      "type": "string",
+      "description": "ID do cliente (opcional)"
+    },
+    "projeto_id": {
+      "type": "string",
+      "description": "ID do projeto (opcional)"
+    },
+    "metricas": {
+      "type": "object",
+      "properties": {
+        "faturamento": {
+          "type": "number"
+        },
+        "projetos_concluidos": {
+          "type": "number"
+        },
+        "clientes_ativos": {
+          "type": "number"
+        },
+        "margem_media": {
+          "type": "number"
+        },
+        "satisfacao_cliente": {
+          "type": "number"
+        }
+      },
+      "description": "Métricas do relatório"
+    },
+    "observacoes": {
+      "type": "string",
+      "description": "Observações e insights"
+    },
+    "recomendacoes": {
+      "type": "string",
+      "description": "Recomendações estratégicas"
+    }
+  },
+  "required": [
+    "titulo",
+    "tipo",
+    "periodo_inicio",
+    "periodo_fim"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "name": "Projeto",
+  "type": "object",
+  "properties": {
+    "nome_projeto": {
+      "type": "string",
+      "description": "Nome do projeto"
+    },
+    "cliente_id": {
+      "type": "string",
+      "description": "ID do cliente"
+    },
+    "tipo_consultoria": {
+      "type": "string",
+      "enum": [
+        "precificacao",
+        "estrategia",
+        "processos",
+        "automacao",
+        "erp",
+        "mdm",
+        "performance",
+        "outros"
+      ],
+      "description": "Tipo de consultoria"
+    },
+    "data_inicio": {
+      "type": "string",
+      "format": "date",
+      "description": "Data de início do projeto"
+    },
+    "data_fim": {
+      "type": "string",
+      "format": "date",
+      "description": "Data prevista de fim"
+    },
+    "valor_proposta": {
+      "type": "number",
+      "description": "Valor da proposta em reais"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "planejamento",
+        "em_andamento",
+        "pausado",
+        "concluido",
+        "cancelado"
+      ],
+      "default": "planejamento",
+      "description": "Status do projeto"
+    },
+    "descricao": {
+      "type": "string",
+      "description": "Descrição detalhada do projeto"
+    },
+    "resultados_esperados": {
+      "type": "string",
+      "description": "Resultados esperados"
+    },
+    "progresso": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0,
+      "description": "Percentual de progresso"
+    }
+  },
+  "required": [
+    "nome_projeto",
+    "cliente_id",
+    "tipo_consultoria"
+  ]
+}
